@@ -1,0 +1,6 @@
+{
+  "name": "getwellsoon-pages",
+  "private": true,
+  "description": "GetWellSoon GitHub Pages site. Tests need only Node 20+, no installs.",
+  "scripts": { "test": "node --test tests/*.test.js" }
+}

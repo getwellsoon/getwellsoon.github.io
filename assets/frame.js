@@ -37,7 +37,7 @@
     var d = ev.data;
     if (!d || d.gws !== 'clinic') return;
     if (!fromApp(ev)) { console.warn('GetWellSoon: ignored clinic message from', ev.origin); return; }
-    if (!/^[a-z0-9-]{1,40}$/.test(String(d.id))) return;
+    if (typeof d.id !== 'string' || !/^[a-z0-9-]{1,40}$/.test(d.id)) return;
     var path = '/' + d.id + '/';
     if (location.pathname !== path) history.replaceState(null, '', path);
     if (d.name) document.title = String(d.name).slice(0, 80) + ' · GetWellSoon';
