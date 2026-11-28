@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GetWellSoon — Less waiting. Happier patients. (Coming soon)</title>
+  <meta name="description" content="GetWellSoon is a simple live queue for clinics: reception books in seconds, patients see their wait time on their phone. Coming soon.">
+  <meta name="theme-color" content="#1D9E75">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta property="og:title" content="GetWellSoon — Coming soon">
+  <meta property="og:description" content="Less waiting. Happier patients. A simple live queue for your clinic.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/poster.jpg">
+  <style>
+    :root {
+      --green: #1D9E75;
+      --ink: #173A2E;
+      --tint: #E1F5EE;
+      --bg: #FFFFFF;
+      --muted: #4F6B61;
+      --card: #F5FBF8;
+      --border: #CFEBDF;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --green: #2ECC9B;
+        --ink: #E6F4EE;
+        --tint: #123B2E;
+        --bg: #0C1F18;
+        --muted: #9DBBAF;
+        --card: #11291F;
+        --border: #1F4A3A;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 17px/1.6 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    header { padding: 20px 0; }
+    header img { height: 44px; display: block; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 600; font-size: 26px; letter-spacing: -.5px; text-decoration: none; color: var(--ink); }
+    .brand svg { width: 40px; height: 40px; }
+    .brand b { color: var(--green); font-weight: 600; }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+      gap: 48px;
+      align-items: center;
+      padding: 32px 0 64px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--tint); color: var(--green);
+      border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+    }
+    .badge::before {
+      content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--green);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.8); } }
+    @media (prefers-reduced-motion: reduce) { .badge::before { animation: none; } html { scroll-behavior: auto; } }
+    h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.1; letter-spacing: -1px; margin: 18px 0 16px; }
+    h1 span { color: var(--green); }
+    .lead { font-size: 19px; color: var(--muted); max-width: 34em; margin: 0 0 28px; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 13px 24px; border-radius: 12px;
+      font-weight: 600; text-decoration: none; font-size: 16px;
+      background: var(--green); color: #fff; border: 2px solid var(--green);
+    }
+    .btn.ghost { background: transparent; color: var(--green); }
+    .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+    .video-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 12px; box-shadow: 0 12px 40px rgba(23,58,46,.12);
+    }
+    video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 12px; background: #000; }
+    .caption { text-align: center; color: var(--muted); font-size: 14px; margin: 10px 0 2px; }
+
+    section { padding: 56px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: clamp(26px, 4vw, 34px); letter-spacing: -.5px; margin: 0 0 8px; }
+    .sub { color: var(--muted); margin: 0 0 32px; max-width: 38em; }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .card .num {
+      width: 36px; height: 36px; border-radius: 50%; background: var(--green); color: #fff;
+      display: grid; place-items: center; font-weight: 700; margin-bottom: 14px;
+    }
+    .card h3 { margin: 0 0 6px; font-size: 19px; }
+    .card p { margin: 0; color: var(--muted); font-size: 16px; }
+
+    .soon { text-align: center; }
+    .soon p { margin-left: auto; margin-right: auto; }
+
+    footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: 14px; text-align: center; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 32px; padding-bottom: 40px; }
+      .grid { grid-template-columns: minmax(0, 1fr); }
+      .video-card { max-width: 420px; margin: 0 auto; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="GetWellSoon home">
+        <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 51C30 51 8 37 8 21.5C8 13.5 14 8.5 21 8.5C25 8.5 28 10.5 30 14.5C32 10.5 35 8.5 39 8.5C46 8.5 52 13.5 52 21.5C52 37 30 51 30 51Z" fill="var(--green)"/><path d="M30 22V38M22 30H38" stroke="#fff" stroke-width="4.8" stroke-linecap="round"/></svg>
+        <span><b>GetWell</b>Soon</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <span class="badge">Coming soon</span>
+          <h1>Less waiting.<br><span>Happier patients.</span></h1>
+          <p class="lead">GetWellSoon is a simple live queue for your clinic. Reception books a patient in seconds, and patients check their turn on their own phone — no app, no login, no crowded waiting room.</p>
+          <div class="cta">
+            <a class="btn" href="#demo">Watch the 30-second demo</a>
+            <a class="btn ghost" href="#how">How it works</a>
+          </div>
+        </div>
+
+        <div id="demo" class="video-card">
+          <video controls preload="metadata" playsinline poster="assets/poster.jpg" aria-label="GetWellSoon 30-second product demo">
+            <source src="assets/demo.mp4" type="video/mp4">
+            Your browser doesn't support embedded video.
+            <a href="assets/demo.mp4">Download the demo video</a>.
+          </video>
+          <p class="caption">GetWellSoon in 30 seconds</p>
+        </div>
+      </div>
+    </div>
+
+    <section id="how">
+      <div class="wrap">
+        <h2>Simple for reception. Clear for patients.</h2>
+        <p class="sub">One live queue replaces the paper register and the "how long more?" questions at the desk.</p>
+        <div class="grid">
+          <div class="card">
+            <div class="num">1</div>
+            <h3>Book in 10 seconds</h3>
+            <p>Reception enters a name and mobile number, picks the next available time, and the booking lands in the queue.</p>
+          </div>
+          <div class="card">
+            <div class="num">2</div>
+            <h3>One live queue</h3>
+            <p>Every booking sorted by time, with who has arrived and who is with the doctor — the whole day at a glance.</p>
+          </div>
+          <div class="card">
+            <div class="num">3</div>
+            <h3>Patients see their wait</h3>
+            <p>Patients enter their mobile number and instantly see their time, who is being seen now, and the approximate wait.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="soon">
+      <div class="wrap">
+        <h2>We're getting ready to launch</h2>
+        <p class="sub">GetWellSoon is being built with clinics in mind. Check back soon — there's more on the way.</p>
+        <span class="badge">Coming soon</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">&copy; 2026 GetWellSoon. All rights reserved.</div>
+  </footer>
+</body>
+</html>

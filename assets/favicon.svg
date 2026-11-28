@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="GetWellSoon app icon">
+  <title>GetWellSoon app icon</title>
+  <rect width="512" height="512" rx="114" fill="#ffffff"/>
+  <g transform="translate(106 106) scale(5)">
+    <path d="M30 51C30 51 8 37 8 21.5C8 13.5 14 8.5 21 8.5C25 8.5 28 10.5 30 14.5C32 10.5 35 8.5 39 8.5C46 8.5 52 13.5 52 21.5C52 37 30 51 30 51Z" fill="#1D9E75"/>
+    <path d="M30 22V38M22 30H38" stroke="#ffffff" stroke-width="4.8" stroke-linecap="round"/>
+  </g>
+</svg>
