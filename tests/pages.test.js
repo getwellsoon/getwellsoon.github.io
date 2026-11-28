@@ -96,3 +96,34 @@ test('new-clinic.sh refuses bad or duplicate IDs', () => {
   assert.ok(run(d, 'gupta').ok);
   assert.equal(run(d, 'gupta').ok, false);
 });
+
+// ── home page ────────────────────────────────────────────────────────────────
+test('home page: no "coming soon", has sign-up calls to action and the get-started content', () => {
+  const html = read('index.html');
+  assert.doesNotMatch(html, /coming soon/i);
+  assert.ok((html.match(/href="signup\/"/g) || []).length >= 4, 'sign-up button in header, hero, steps and footer');
+  assert.match(html, /href="find\/"/);                     // patients can find their clinic
+  for (const id of ['how', 'start', 'need', 'features', 'faq', 'demo']) assert.match(html, new RegExp(`id="${id}"`), `section #${id}`);
+  assert.match(html, /Start using GetWellSoon in four steps/);
+  assert.match(html, /Before you sign up/);
+  assert.match(html, /<title>GetWellSoon — Less waiting\. Happier patients\.<\/title>/);
+});
+
+test('home page: every internal link and in-page anchor points at something that exists', () => {
+  const html = read('index.html');
+  const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  for (const [, href] of html.matchAll(/href="([^"]+)"/g)) {
+    if (/^(https?:|mailto:|data:)/.test(href)) continue;
+    if (href.startsWith('#')) { assert.ok(ids.has(href.slice(1)), `anchor ${href}`); continue; }
+    if (href === './' || href === '#') continue;
+    assert.ok(fs.existsSync(path.join(root, href)), `${href} exists in the repo`);
+  }
+  for (const [, src] of html.matchAll(/(?:src|poster)="([^"]+)"/g)) if (!/^(https?:|data:)/.test(src)) assert.ok(fs.existsSync(path.join(root, src)), `${src} exists`);
+});
+
+test('home page makes no claims the product cannot back up', () => {
+  const html = read('index.html');
+  const visible = html.replace(/<style>[\s\S]*?<\/style>/, '');
+  assert.doesNotMatch(visible, /\bfree\b|\bprice|₹|\$\d|guarantee|100%/i);   // pricing is not decided; keep it off the page
+  assert.doesNotMatch(html, /<script/i);                                      // static page, no scripts
+});

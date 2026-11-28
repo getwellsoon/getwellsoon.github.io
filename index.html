@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>GetWellSoon — Less waiting. Happier patients. (Coming soon)</title>
-  <meta name="description" content="GetWellSoon is a simple live queue for clinics: reception books in seconds, patients see their wait time on their phone. Coming soon.">
+  <title>GetWellSoon — Less waiting. Happier patients.</title>
+  <meta name="description" content="GetWellSoon is a simple live queue for clinics. Reception books a patient in seconds; patients check their turn on their own phone. Sign up your clinic in two minutes.">
   <meta name="theme-color" content="#1D9E75">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <meta property="og:title" content="GetWellSoon — Coming soon">
-  <meta property="og:description" content="Less waiting. Happier patients. A simple live queue for your clinic.">
+  <meta property="og:title" content="GetWellSoon — Less waiting. Happier patients.">
+  <meta property="og:description" content="A simple live queue for your clinic. Patients check their turn on their phone — no app, no login.">
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/poster.jpg">
   <style>
@@ -99,9 +99,6 @@
     .card h3 { margin: 0 0 6px; font-size: 19px; }
     .card p { margin: 0; color: var(--muted); font-size: 16px; }
 
-    .soon { text-align: center; }
-    .soon p { margin-left: auto; margin-right: auto; }
-
     footer { border-top: 1px solid var(--border); padding: 28px 0 40px; color: var(--muted); font-size: 14px; text-align: center; }
 
     @media (max-width: 820px) {
@@ -109,6 +106,48 @@
       .grid { grid-template-columns: minmax(0, 1fr); }
       .video-card { max-width: 420px; margin: 0 auto; width: 100%; }
     }
+
+    /* header navigation */
+    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    nav { display: flex; align-items: center; gap: 22px; }
+    nav a.link { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 16px; }
+    nav a.link:hover { color: var(--green); }
+    .btn.small { padding: 9px 18px; font-size: 15px; border-radius: 10px; }
+    .hint { margin: 18px 0 0; color: var(--muted); font-size: 15px; }
+    .hint a, .faq a, .foot-links a { color: var(--green); font-weight: 600; }
+
+    /* get started */
+    .steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
+    .center-cta { text-align: center; margin-top: 32px; }
+
+    /* two-column "need" / "patients do" */
+    .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .card h3.big { font-size: 21px; margin-bottom: 14px; }
+    ul.ticks { list-style: none; margin: 0; padding: 0; }
+    ul.ticks li { position: relative; padding: 7px 0 7px 32px; color: var(--ink); font-size: 16.5px; }
+    ul.ticks li::before { content: ""; position: absolute; left: 0; top: 11px; width: 20px; height: 20px; border-radius: 50%;
+      background: var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%231D9E75' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/20px no-repeat; }
+    .card p, .card li { overflow-wrap: anywhere; }
+    .note { margin: 14px 0 0; color: var(--muted); font-size: 15px; }
+
+    .features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .features .card h3 { font-size: 18px; }
+
+    /* FAQ */
+    .faq { max-width: 760px; }
+    .faq details { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 4px 20px; margin-bottom: 12px; }
+    .faq summary { cursor: pointer; font-weight: 600; font-size: 17px; padding: 14px 0; }
+    .faq details[open] summary { color: var(--green); }
+    .faq details p { margin: 0 0 16px; color: var(--muted); }
+
+    .cta-band { text-align: center; background: var(--tint); border-top: 1px solid var(--border); }
+    .cta-band .cta { justify-content: center; }
+    .foot-links { margin-bottom: 8px; }
+    .foot-links a { margin: 0 10px; }
+
+    @media (max-width: 960px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 820px) { .two { grid-template-columns: minmax(0, 1fr); } nav a.link { display: none; } }
+    @media (max-width: 560px) { .steps, .features { grid-template-columns: minmax(0, 1fr); } }
   </style>
 </head>
 <body>
@@ -118,6 +157,12 @@
         <svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 51C30 51 8 37 8 21.5C8 13.5 14 8.5 21 8.5C25 8.5 28 10.5 30 14.5C32 10.5 35 8.5 39 8.5C46 8.5 52 13.5 52 21.5C52 37 30 51 30 51Z" fill="var(--green)"/><path d="M30 22V38M22 30H38" stroke="#fff" stroke-width="4.8" stroke-linecap="round"/></svg>
         <span><b>GetWell</b>Soon</span>
       </a>
+      <nav aria-label="Main">
+        <a class="link" href="#how">How it works</a>
+        <a class="link" href="#start">Get started</a>
+        <a class="link" href="#faq">FAQ</a>
+        <a class="btn small" href="signup/">Sign up your clinic</a>
+      </nav>
     </div>
   </header>
 
@@ -125,13 +170,14 @@
     <div class="wrap">
       <div class="hero">
         <div>
-          <span class="badge">Coming soon</span>
+          <span class="badge">Now open for clinics</span>
           <h1>Less waiting.<br><span>Happier patients.</span></h1>
           <p class="lead">GetWellSoon is a simple live queue for your clinic. Reception books a patient in seconds, and patients check their turn on their own phone — no app, no login, no crowded waiting room.</p>
           <div class="cta">
-            <a class="btn" href="#demo">Watch the 30-second demo</a>
-            <a class="btn ghost" href="#how">How it works</a>
+            <a class="btn" href="signup/">Sign up your clinic</a>
+            <a class="btn ghost" href="#demo">Watch the 30-second demo</a>
           </div>
+          <p class="hint">Are you a patient? <a href="find/">Find your clinic</a> to check your turn.</p>
         </div>
 
         <div id="demo" class="video-card">
@@ -169,17 +215,144 @@
       </div>
     </section>
 
-    <section class="soon">
+    <section id="start">
       <div class="wrap">
-        <h2>We're getting ready to launch</h2>
-        <p class="sub">GetWellSoon is being built with clinics in mind. Check back soon — there's more on the way.</p>
-        <span class="badge">Coming soon</span>
+        <h2>Start using GetWellSoon in four steps</h2>
+        <p class="sub">No software to install and no equipment to buy. If your reception has a phone, tablet or computer with internet, you can start.</p>
+        <div class="steps">
+          <div class="card">
+            <div class="num">1</div>
+            <h3>Sign up</h3>
+            <p>Fill in one short form: your clinic's name, a short web address, your session timings and a staff password. It takes about two minutes.</p>
+          </div>
+          <div class="card">
+            <div class="num">2</div>
+            <h3>We approve</h3>
+            <p>We check every clinic before it goes live and call you on the mobile number you gave — usually within a day.</p>
+          </div>
+          <div class="card">
+            <div class="num">3</div>
+            <h3>Share your link</h3>
+            <p>Your clinic gets its own address, like <b>getwellsoon.github.io/yourname/</b>. Print the ready-made QR poster for your desk, or send the link on WhatsApp.</p>
+          </div>
+          <div class="card">
+            <div class="num">4</div>
+            <h3>Run your day</h3>
+            <p>Reception logs in with the staff password, books patients, and taps through each visit: arrived, with the doctor, done.</p>
+          </div>
+        </div>
+        <div class="center-cta"><a class="btn" href="signup/">Sign up your clinic</a></div>
+      </div>
+    </section>
+
+    <section id="need">
+      <div class="wrap">
+        <h2>What you need, and what patients do</h2>
+        <p class="sub">Have these ready and the sign-up form is quick.</p>
+        <div class="two">
+          <div class="card">
+            <h3 class="big">Before you sign up</h3>
+            <ul class="ticks">
+              <li>Your clinic's name and city or area</li>
+              <li>A mobile number we can call to confirm it's you</li>
+              <li>An email address — it is used to reset your password</li>
+              <li>Your session timings, for example Morning 9 to 12 and Evening 5 to 8</li>
+              <li>A short web address you'd like, for example <b>drrane</b></li>
+              <li>A phone, tablet or computer at reception, with internet</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3 class="big">What your patients do</h3>
+            <ul class="ticks">
+              <li>Scan the QR code on your desk, or tap your link</li>
+              <li>Enter the mobile number they booked with</li>
+              <li>See their time, who is being seen now, and the approximate wait</li>
+              <li>The screen refreshes by itself while it is open</li>
+            </ul>
+            <p class="note">No app to install and no account to create.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>Built for a busy clinic</h2>
+        <p class="sub">The everyday situations at a reception desk, already handled.</p>
+        <div class="features">
+          <div class="card">
+            <h3>Walk-ins and phone bookings</h3>
+            <p>Book both the same way. When a session is full, walk-ins can be given a time just past the end, so the doctor can extend.</p>
+          </div>
+          <div class="card">
+            <h3>Late arrivals, handled fairly</h3>
+            <p>A patient who turns up late is placed after those already waiting, so nobody is turned away and nobody jumps the queue.</p>
+          </div>
+          <div class="card">
+            <h3>Honest wait estimates</h3>
+            <p>Estimates come from your own recent consultation times and are shown as approximate — never a false promise.</p>
+          </div>
+          <div class="card">
+            <h3>QR poster and WhatsApp message</h3>
+            <p>Print a ready-made poster with your QR code, and send each patient a message with their time and your link.</p>
+          </div>
+          <div class="card">
+            <h3>Your own address and password</h3>
+            <p>Every clinic has its own web address and staff password, and sees only its own bookings.</p>
+          </div>
+          <div class="card">
+            <h3>Privacy for patients</h3>
+            <p>A patient can look up only their own booking, and only their first name and last initial are shown.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap faq">
+        <h2>Questions clinics ask</h2>
+        <p class="sub">Short answers before you sign up.</p>
+        <details>
+          <summary>Do my patients need to install anything?</summary>
+          <p>No. Patients open your link or scan your QR code in their phone's browser and type their mobile number. There is no app and no account.</p>
+        </details>
+        <details>
+          <summary>How long does approval take?</summary>
+          <p>Usually within a day. We call you on the mobile number you gave when you signed up. Your clinic's address starts working as soon as we approve it.</p>
+        </details>
+        <details>
+          <summary>Can more than one person at reception use it?</summary>
+          <p>Yes. Everyone uses the same staff login on their own device. The queue refreshes automatically, so every screen shows the same day.</p>
+        </details>
+        <details>
+          <summary>Which devices does it work on?</summary>
+          <p>Any phone, tablet or computer with a recent browser and an internet connection. Reception stays logged in on that device for up to 30 days, so you don't sign in every morning.</p>
+        </details>
+        <details>
+          <summary>Does it work outside India?</summary>
+          <p>For now GetWellSoon expects Indian mobile numbers (10 digits starting with 6, 7, 8 or 9).</p>
+        </details>
+        <details>
+          <summary>Where do I sign up?</summary>
+          <p>Use the <a href="signup/">sign-up form</a>. It asks for your clinic's details, a short web address, your session timings and a staff password.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="wrap">
+        <h2>Ready to cut the waiting?</h2>
+        <p class="sub" style="margin-left:auto;margin-right:auto">Sign up your clinic in about two minutes. We'll call you to confirm.</p>
+        <div class="cta"><a class="btn" href="signup/">Sign up your clinic</a><a class="btn ghost" href="find/">I'm a patient</a></div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">&copy; 2026 GetWellSoon. All rights reserved.</div>
+    <div class="wrap">
+      <div class="foot-links"><a href="signup/">Sign up your clinic</a> · <a href="find/">Find your clinic</a></div>
+      &copy; 2026 GetWellSoon. All rights reserved.
+    </div>
   </footer>
 </body>
 </html>
