@@ -6,7 +6,7 @@
   var clinic = String(window.GWS_CLINIC || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
   var admin = /(?:^|[?&])admin=1(?:&|$)/.test(location.search);
   var qs = [];
-  if (clinic) qs.push('c=' + encodeURIComponent(clinic));
+  if (clinic) qs.push('clinic=' + encodeURIComponent(clinic));
   if (clinic && admin) qs.push('admin=1');
   var src = EXEC + (qs.length ? '?' + qs.join('&') : '');
 
