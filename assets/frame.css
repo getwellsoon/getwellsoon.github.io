@@ -1,0 +1,14 @@
+:root { --green: #1D9E75; --ink: #173A2E; --bg: #F6FBF9; --muted: #5E7A70; }
+@media (prefers-color-scheme: dark) { :root { --ink: #E4F3EC; --bg: #0F1D18; --muted: #8FB0A3; } }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.45 -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+#app { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; border: 0; background: var(--bg); }
+.loading { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; padding: 16px; }
+.loading svg { width: 56px; height: 56px; animation: beat 1.2s ease-in-out infinite; }
+@keyframes beat { 50% { transform: scale(.88); opacity: .7; } }
+@media (prefers-reduced-motion: reduce) { .loading svg { animation: none; } }
+.ready .loading { display: none; }
+.slow-note { display: none; color: var(--muted); font-size: 14px; }
+.slow .slow-note { display: block; }
+.slow-note a { color: var(--green); }
