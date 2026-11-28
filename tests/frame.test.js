@@ -139,7 +139,7 @@ test('no history change when the address bar already matches the view', () => {
 
 test('view messages from strangers or with unknown view names are ignored', () => {
   const env = load({ pathname: '/drrane/', win: { GWS_CLINIC: 'drrane' } });
-  for (const v of ['__proto__', 'constructor', 'toString', 'admin', '', undefined, 42]) {
+  for (const v of ['__proto__', 'constructor', 'toString', 'staff', '', undefined, 42]) {
     assert.deepEqual(view(env, v), { replaced: [], pushed: [] }, String(v));
   }
   env.log.pushes.length = 0;
@@ -154,4 +154,26 @@ test('Back/Forward reloads the app for the page the address bar now shows', () =
     env.win._popstate();                      // the browser fired popstate; location now shows `pathname`
     assert.equal(query(env.log.src), expected, pathname);
   }
+});
+
+// ── staff mode in the address bar ───────────────────────────────────────────
+test('admin view puts ?admin=1 (and the tab) in the clinic page URL, patient view removes it', () => {
+  const env = load({ pathname: '/drrane/', win: { GWS_CLINIC: 'drrane' } });
+  assert.deepEqual(view(env, 'admin', { tab: 'queue' }).replaced, ['/drrane/?admin=1']);
+  assert.deepEqual(view(env, 'admin', { tab: 'book' }).replaced, ['/drrane/?admin=1&tab=book']);
+  const back = load({ pathname: '/drrane/', search: '?admin=1&tab=links', win: { GWS_CLINIC: 'drrane' } });
+  assert.deepEqual(view(back, 'patient').replaced, ['/drrane/']);
+});
+
+test('a refresh on ?admin=1&tab=book passes both to the app; unknown tabs are dropped', () => {
+  assert.equal(query(load({ win: { GWS_CLINIC: 'drrane' }, search: '?admin=1&tab=book' }).log.src), '?clinic=drrane&admin=1&tab=book');
+  assert.equal(query(load({ win: { GWS_CLINIC: 'drrane' }, search: '?admin=1&tab=evil' }).log.src), '?clinic=drrane&admin=1');
+});
+
+test('admin mode messages are ignored from strangers and on non-clinic pages', () => {
+  const env = load({ pathname: '/find/', win: { GWS_CLINIC: '' } });
+  assert.deepEqual(view(env, 'admin').replaced, []);
+  const e2 = load({ pathname: '/drrane/', win: { GWS_CLINIC: 'drrane' } });
+  e2.win.GWS_onMessage({ origin: 'https://evil.com', source: {}, data: { gws: 'view', view: 'admin' } });
+  assert.deepEqual(e2.log.urls, []);
 });

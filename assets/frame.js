@@ -12,7 +12,9 @@
   var admin = /(?:^|[?&])admin=1(?:&|$)/.test(location.search);
   var qs = [];
   if (clinic) qs.push('clinic=' + encodeURIComponent(clinic));
+  var tabMatch = /(?:^|[?&])tab=(book|links)(?:&|$)/.exec(location.search);
   if (clinic && admin) qs.push('admin=1');
+  if (clinic && admin && tabMatch) qs.push('tab=' + tabMatch[1]);
   if (window.GWS_SIGNUP) qs.push('signup=1');
   var src = EXEC + (qs.length ? '?' + qs.join('&') : '');
 
@@ -54,6 +56,17 @@
   // Signup is a new history entry (so the browser Back button returns to the previous page);
   // the picker replaces the current entry.
   var VIEWS = { signup: { path: '/signup/', title: 'Register your clinic', push: true }, picker: { path: '/find/', title: 'Find your clinic', push: false } };
+  // Staff mode lives in the query string of the clinic page (/<id>/?admin=1[&tab=book]) so a refresh,
+  // bookmark or shared link returns to the same place; patient view drops the query again.
+  function onModeMessage(ev) {
+    var d = ev.data;
+    if (!d || d.gws !== 'view' || (d.view !== 'admin' && d.view !== 'patient')) return;
+    if (!fromApp(ev)) { console.warn('GetWellSoon: ignored view message from', ev.origin); return; }
+    var seg = location.pathname.split('/')[1] || '';
+    if (!/^[a-z0-9-]+$/.test(seg) || seg === 'find' || seg === 'assets' || seg === 'signup') return;
+    var q = d.view === 'admin' ? '?admin=1' + (d.tab === 'book' || d.tab === 'links' ? '&tab=' + d.tab : '') : '';
+    if (location.search !== q) history.replaceState(null, '', location.pathname + q);
+  }
   function onViewMessage(ev) {
     var d = ev.data;
     if (!d || d.gws !== 'view' || !Object.prototype.hasOwnProperty.call(VIEWS, d.view)) return;
@@ -64,7 +77,7 @@
   }
   // Browser Back/Forward: reload the app for the page the address bar now shows.
   window.addEventListener('popstate', function () { frame.src = srcForPath(location.pathname); });
-  window.addEventListener('message', function (ev) { onMessage(ev); onViewMessage(ev); });
-  window.GWS_onMessage = function (ev) { onMessage(ev); onViewMessage(ev); };
+  window.addEventListener('message', function (ev) { onMessage(ev); onViewMessage(ev); onModeMessage(ev); });
+  window.GWS_onMessage = function (ev) { onMessage(ev); onViewMessage(ev); onModeMessage(ev); };
   window.GWS_srcForPath = srcForPath;
 })();
