@@ -16,6 +16,14 @@
   if (window.GWS_SIGNUP) qs.push('signup=1');
   var src = EXEC + (qs.length ? '?' + qs.join('&') : '');
 
+  // The app URL that matches a page path: /signup/ -> signup form, /find/ or / -> picker, /<id>/ -> that clinic.
+  function srcForPath(p) {
+    var seg = p.split('/')[1] || '';
+    if (seg === 'signup') return EXEC + '?signup=1';
+    if (!/^[a-z0-9-]+$/.test(seg) || seg === 'find' || seg === 'assets') return EXEC;
+    return EXEC + '?clinic=' + encodeURIComponent(seg);
+  }
+
   var frame = document.getElementById('app');
   var direct = document.getElementById('direct');
   if (direct) direct.href = src;
@@ -42,6 +50,21 @@
     if (location.pathname !== path) history.replaceState(null, '', path);
     if (d.name) document.title = String(d.name).slice(0, 80) + ' · GetWellSoon';
   }
-  window.addEventListener('message', onMessage);
-  window.GWS_onMessage = onMessage;
+  // View changes inside the app that are not a clinic: the signup form and the clinic picker.
+  // Signup is a new history entry (so the browser Back button returns to the previous page);
+  // the picker replaces the current entry.
+  var VIEWS = { signup: { path: '/signup/', title: 'Register your clinic', push: true }, picker: { path: '/find/', title: 'Find your clinic', push: false } };
+  function onViewMessage(ev) {
+    var d = ev.data;
+    if (!d || d.gws !== 'view' || !Object.prototype.hasOwnProperty.call(VIEWS, d.view)) return;
+    if (!fromApp(ev)) { console.warn('GetWellSoon: ignored view message from', ev.origin); return; }
+    var v = VIEWS[d.view];
+    if (location.pathname !== v.path) (v.push ? history.pushState : history.replaceState).call(history, null, '', v.path);
+    document.title = v.title + ' · GetWellSoon';
+  }
+  // Browser Back/Forward: reload the app for the page the address bar now shows.
+  window.addEventListener('popstate', function () { frame.src = srcForPath(location.pathname); });
+  window.addEventListener('message', function (ev) { onMessage(ev); onViewMessage(ev); });
+  window.GWS_onMessage = function (ev) { onMessage(ev); onViewMessage(ev); };
+  window.GWS_srcForPath = srcForPath;
 })();

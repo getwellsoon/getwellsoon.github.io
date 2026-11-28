@@ -9,7 +9,7 @@ const SRC = fs.readFileSync(path.join(__dirname, '..', 'assets', 'frame.js'), 'u
 
 /** Loads assets/frame.js into a fake browser. */
 function load({ pathname = '/', search = '', win = {}, inner = [] } = {}) {
-  const log = { src: null, urls: [], title: '', warns: [], bodyClasses: [], direct: null };
+  const log = { src: null, urls: [], pushes: [], title: '', warns: [], bodyClasses: [], direct: null };
   const frameEl = {
     contentWindow: { frames: inner },
     addEventListener(type, fn) { if (type === 'load') frameEl._load = fn; },
@@ -22,7 +22,7 @@ function load({ pathname = '/', search = '', win = {}, inner = [] } = {}) {
     getElementById: (id) => (id === 'direct' ? { set href(v) { log.direct = v; } } : frameEl),
   };
   const ctx = {
-    window: w, document: doc, location: { pathname, search }, history: { replaceState: (a, b, u) => log.urls.push(u) },
+    window: w, document: doc, location: { pathname, search }, history: { replaceState(a, b, u) { log.urls.push(u); }, pushState(a, b, u) { log.pushes.push(u); } },
     console: { warn: (...a) => log.warns.push(a.join(' ')) }, setTimeout: () => 1, clearTimeout() {}, encodeURIComponent,
   };
   vm.createContext(ctx); vm.runInContext(SRC, ctx);
@@ -115,4 +115,43 @@ test('malformed messages are ignored', () => {
 test('no history change when already on that clinic path', () => {
   const env = load({ pathname: '/gupta/', win: { GWS_CLINIC: 'gupta' } });
   assert.deepEqual(msg(env, { origin: GOOGLE, source: {}, data: { gws: 'clinic', id: 'gupta' } }), []);
+});
+
+// ── signup / picker views and the browser Back button ───────────────────────
+const view = (env, v, extra = {}) => { env.log.urls.length = 0; env.log.pushes.length = 0; env.win.GWS_onMessage({ origin: GOOGLE, source: {}, data: { gws: 'view', view: v, ...extra } }); return { replaced: [...env.log.urls], pushed: [...env.log.pushes] }; };
+
+test('opening the signup form pushes /signup/ so the browser Back button returns to the previous page', () => {
+  const env = load({ pathname: '/drrane/', win: { GWS_CLINIC: 'drrane' } });
+  assert.deepEqual(view(env, 'signup'), { replaced: [], pushed: ['/signup/'] });
+  assert.equal(env.log.title, 'Register your clinic · GetWellSoon');
+});
+
+test('showing the clinic picker replaces the current entry with /find/', () => {
+  const env = load({ pathname: '/signup/', win: { GWS_SIGNUP: true } });
+  assert.deepEqual(view(env, 'picker'), { replaced: ['/find/'], pushed: [] });
+  assert.equal(env.log.title, 'Find your clinic · GetWellSoon');
+});
+
+test('no history change when the address bar already matches the view', () => {
+  assert.deepEqual(view(load({ pathname: '/signup/', win: { GWS_SIGNUP: true } }), 'signup'), { replaced: [], pushed: [] });
+  assert.deepEqual(view(load({ pathname: '/find/', win: { GWS_CLINIC: '' } }), 'picker'), { replaced: [], pushed: [] });
+});
+
+test('view messages from strangers or with unknown view names are ignored', () => {
+  const env = load({ pathname: '/drrane/', win: { GWS_CLINIC: 'drrane' } });
+  for (const v of ['__proto__', 'constructor', 'toString', 'admin', '', undefined, 42]) {
+    assert.deepEqual(view(env, v), { replaced: [], pushed: [] }, String(v));
+  }
+  env.log.pushes.length = 0;
+  env.win.GWS_onMessage({ origin: 'https://evil.com', source: {}, data: { gws: 'view', view: 'signup' } });
+  assert.deepEqual(env.log.pushes, []);
+});
+
+test('Back/Forward reloads the app for the page the address bar now shows', () => {
+  const cases = { '/drrane/': '?clinic=drrane', '/signup/': '?signup=1', '/find/': '', '/': '', '/assets/': '', '/Bad Path/': '' };
+  for (const [pathname, expected] of Object.entries(cases)) {
+    const env = load({ pathname, win: { GWS_CLINIC: 'whatever' } });
+    env.win._popstate();                      // the browser fired popstate; location now shows `pathname`
+    assert.equal(query(env.log.src), expected, pathname);
+  }
 });
