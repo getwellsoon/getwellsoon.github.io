@@ -103,8 +103,8 @@ test('home page: no "coming soon", has sign-up calls to action and the get-start
   assert.doesNotMatch(html, /coming soon/i);
   assert.ok((html.match(/href="signup\/"/g) || []).length >= 4, 'sign-up button in header, hero, steps and footer');
   assert.match(html, /href="find\/"/);                     // patients can find their clinic
-  for (const id of ['how', 'start', 'need', 'features', 'faq', 'demo']) assert.match(html, new RegExp(`id="${id}"`), `section #${id}`);
-  assert.match(html, /Start using GetWellSoon in four steps/);
+  for (const id of ['how', 'patients', 'start', 'need', 'features', 'faq', 'demo']) assert.match(html, new RegExp(`id="${id}"`), `section #${id}`);
+  assert.match(html, /For clinics: start in four steps/);
   assert.match(html, /Before you sign up/);
   assert.match(html, /<title>GetWellSoon — Less waiting\. Happier patients\.<\/title>/);
 });
@@ -126,4 +126,15 @@ test('home page makes no claims the product cannot back up', () => {
   const visible = html.replace(/<style>[\s\S]*?<\/style>/, '');
   assert.doesNotMatch(visible, /\bfree\b|\bprice|₹|\$\d|guarantee|100%/i);   // pricing is not decided; keep it off the page
   assert.doesNotMatch(html, /<script/i);                                      // static page, no scripts
+});
+
+test('home page: the patient section explains how patients use the app, honestly', () => {
+  const html = read('index.html');
+  const sec = /<section id="patients">([\s\S]*?)<\/section>/.exec(html)[1];
+  for (const phrase of ['Get your time', 'Open your clinic', 'Enter your mobile number', 'See your turn', 'Forgot your time', 'Running late', 'day of your appointment', 'approximate', 'Find your clinic']) {
+    assert.ok(sec.includes(phrase), `patient section mentions "${phrase}"`);
+  }
+  assert.match(sec, /you can't book on this site yourself/);      // patients do not self-book
+  assert.match(sec, /href="find\/"/);
+  assert.match(html, /href="#patients"/);                           // reachable from the header
 });
