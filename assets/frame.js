@@ -5,7 +5,7 @@
   // On /404.html (served for any unknown path) the clinic ID is the first path segment.
   function pathClinic() {
     var seg = location.pathname.split('/')[1] || '';
-    return /^[a-z0-9-]+$/.test(seg) && seg !== 'find' && seg !== 'assets' ? seg : '';
+    return /^[a-z0-9-]+$/.test(seg) && seg !== 'find' && seg !== 'assets' && seg !== 'signup' ? seg : '';
   }
   var EXEC = 'https://script.google.com/macros/s/AKfycbysb-fYvO0kDhHRzBbqgMU12eb2mf0cwPXJbsX_K0rXx-EKv9Q1UQWAK3BqfEdvkQ-Z/exec';
   var clinic = String(window.GWS_CLINIC || (window.GWS_FROM_PATH ? pathClinic() : '')).toLowerCase().replace(/[^a-z0-9-]/g, '');
@@ -13,6 +13,7 @@
   var qs = [];
   if (clinic) qs.push('clinic=' + encodeURIComponent(clinic));
   if (clinic && admin) qs.push('admin=1');
+  if (window.GWS_SIGNUP) qs.push('signup=1');
   var src = EXEC + (qs.length ? '?' + qs.join('&') : '');
 
   var frame = document.getElementById('app');
