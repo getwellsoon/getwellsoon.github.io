@@ -24,10 +24,19 @@
 
   // The app (inside Google's sandbox frame) tells us when the user picks another clinic so the
   // address bar follows. Only same-origin history.replaceState is ever done, with a validated id.
+  // The sender must be a frame nested inside our own iframe (or a googleusercontent.com origin).
+  function fromApp(ev) {
+    try {
+      var inner = frame.contentWindow.frames;
+      for (var i = 0; i < inner.length; i++) if (inner[i] === ev.source) return true;
+    } catch (e) { /* cross-origin access is limited; fall through to the origin check */ }
+    return /^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(ev.origin);
+  }
   function onMessage(ev) {
-    if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(ev.origin)) return;
     var d = ev.data;
-    if (!d || d.gws !== 'clinic' || !/^[a-z0-9-]{1,40}$/.test(String(d.id))) return;
+    if (!d || d.gws !== 'clinic') return;
+    if (!fromApp(ev)) { console.warn('GetWellSoon: ignored clinic message from', ev.origin); return; }
+    if (!/^[a-z0-9-]{1,40}$/.test(String(d.id))) return;
     var path = '/' + d.id + '/';
     if (location.pathname !== path) history.replaceState(null, '', path);
     if (d.name) document.title = String(d.name).slice(0, 80) + ' · GetWellSoon';
