@@ -2,8 +2,13 @@
 // A clinic page sets window.GWS_CLINIC before loading this file; /find/ sets none (clinic picker).
 (function () {
   'use strict';
+  // On /404.html (served for any unknown path) the clinic ID is the first path segment.
+  function pathClinic() {
+    var seg = location.pathname.split('/')[1] || '';
+    return /^[a-z0-9-]+$/.test(seg) && seg !== 'find' && seg !== 'assets' ? seg : '';
+  }
   var EXEC = 'https://script.google.com/macros/s/AKfycbysb-fYvO0kDhHRzBbqgMU12eb2mf0cwPXJbsX_K0rXx-EKv9Q1UQWAK3BqfEdvkQ-Z/exec';
-  var clinic = String(window.GWS_CLINIC || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+  var clinic = String(window.GWS_CLINIC || (window.GWS_FROM_PATH ? pathClinic() : '')).toLowerCase().replace(/[^a-z0-9-]/g, '');
   var admin = /(?:^|[?&])admin=1(?:&|$)/.test(location.search);
   var qs = [];
   if (clinic) qs.push('clinic=' + encodeURIComponent(clinic));
@@ -16,4 +21,17 @@
   var timer = setTimeout(function () { document.body.classList.add('slow'); }, 8000);
   frame.addEventListener('load', function () { clearTimeout(timer); document.body.classList.add('ready'); });
   frame.src = src;
+
+  // The app (inside Google's sandbox frame) tells us when the user picks another clinic so the
+  // address bar follows. Only same-origin history.replaceState is ever done, with a validated id.
+  function onMessage(ev) {
+    if (!/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(ev.origin)) return;
+    var d = ev.data;
+    if (!d || d.gws !== 'clinic' || !/^[a-z0-9-]{1,40}$/.test(String(d.id))) return;
+    var path = '/' + d.id + '/';
+    if (location.pathname !== path) history.replaceState(null, '', path);
+    if (d.name) document.title = String(d.name).slice(0, 80) + ' · GetWellSoon';
+  }
+  window.addEventListener('message', onMessage);
+  window.GWS_onMessage = onMessage;
 })();
